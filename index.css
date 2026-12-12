@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { @apply bg-black font-sans text-white antialiased; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { @apply rounded-lg bg-white/25; }
+}
+@layer components {
+  /* Black glass. Blur dibuat ringan di HP supaya scroll mulus, lebih tebal di layar besar */
+  /* Panel gelap datar dengan garis tipis (tema hitam pekat). Nama kelas .glass dipertahankan agar semua bagian ikut berubah. */
+  .glass {
+    background: #0f0f0f;
+    border: 1px solid #262626;
+  }
+  .glow-hover { @apply transition duration-300 hover:border-white/60 hover:bg-[#181818]; }
+  /* Ikon di dalam kartu ikut bereaksi saat disentuh atau diklik */
+  .glow-hover svg { transition: transform .45s cubic-bezier(.22,.8,.2,1); }
+  .glow-hover:hover svg { transform: scale(1.22) rotate(-7deg); }
+  .glow-hover:active svg { transform: scale(.9) rotate(10deg); }
+  /* Isi tulisan di Papan Kelas (Tailwind menghapus gaya bawaan judul, daftar, dan kutipan) */
+  .papan-isi h4, .papan-edit h4 { font-weight: 700; font-size: 1.05rem; margin: .6rem 0 .2rem; }
+  .papan-isi ul, .papan-edit ul { list-style: disc; padding-left: 1.25rem; margin: .4rem 0; }
+  .papan-isi ol, .papan-edit ol { list-style: decimal; padding-left: 1.25rem; margin: .4rem 0; }
+  .papan-isi blockquote, .papan-edit blockquote { border-left: 2px solid #fff; padding-left: .8rem; font-style: italic; margin: .5rem 0; }
+  .papan-edit:empty::before { content: attr(data-ph); color: #a1a1aa; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-hover svg, .glow-hover:hover svg, .glow-hover:active svg { transform: none; transition: none; }
+}
+
+/* Judul: huruf tebal rapat, tidak kapital semua (menimpa uppercase dan tracking bawaan di komponen) */
+.font-head { text-transform: none; letter-spacing: -0.04em; line-height: 1.05; }
